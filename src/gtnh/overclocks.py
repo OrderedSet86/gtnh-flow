@@ -237,12 +237,13 @@ class OverclockHandler:
             raise RuntimeError('Missing OC data for GT++ multi - add to gtnhClasses/overclocks.py:GTpp_stats')
 
         # Get per-machine boosts
-        SPEED_BOOST, EU_DISCOUNT, PARALLELS_PER_TIER = self.overclock_data['GTpp_stats'][recipe.machine]
+        SPEED_BOOST, EU_DISCOUNT, MAX_PARALLEL = self.overclock_data['GTpp_stats'][recipe.machine]
+        if override_max_parallel:
+            MAX_PARALLEL = override_max_parallel
         SPEED_BOOST = 1/(SPEED_BOOST+1)
 
         # Calculate base parallel count and clip time to 1 tick
         available_eut = self.voltage_cutoffs[self.voltages.index(recipe.user_voltage)]
-        MAX_PARALLEL = override_max_parallel if override_max_parallel else ((self.voltages.index(recipe.user_voltage) + 1) * PARALLELS_PER_TIER)
         NEW_RECIPE_TIME = max(recipe.dur * SPEED_BOOST, 1/20)
 
         # Calculate current EU/t spend
