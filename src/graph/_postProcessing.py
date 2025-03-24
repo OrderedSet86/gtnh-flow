@@ -49,8 +49,11 @@ def createMachineLabels(self) -> None:
         label_lines = []
 
         # Standard label
+        circuit = ''
+        if rec.circuit is not None:
+            circuit = ' ' + str(rec.circuit)
         label_lines.extend([
-            f'{round(rec.multiplier, 2)}x {rec.user_voltage.upper()} {capitalizeMachine(rec.machine)}',
+            f'{round(rec.multiplier, 2)}x {rec.user_voltage.upper()} {capitalizeMachine(rec.machine)}{circuit}',
             f'Cycle: {round(rec.dur/20, 2)}s',
             f'Amoritized: {self.userRound(int(round(rec.eut, 0)))} EU/t',
             f'Per Machine: {self.userRound(int(round(rec.base_eut, 0)))} EU/t',
@@ -257,6 +260,7 @@ def addPowerLineNodesV2(self) -> None:
                 gen_output,
                 0,
                 1,
+                circuit=None,
                 efficiency=f'{efficiency*100}%',
                 wasted_fuel=f'{self.userRound(loss_on_singleblock_output)}EU/t/amp',
             )

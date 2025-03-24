@@ -32,7 +32,8 @@ def recipesFromConfig(project_name: str, project_folder: str = 'projects') -> li
                 IngredientCollection(*[Ingredient(name, quant) for name, quant in rec['O'].items()]),
                 rec['eut'],
                 rec['dur'],
-                **{x: rec[x] for x in rec.keys() if x not in {'m', 'I', 'O', 'eut', 'dur', 'tier'}},
+                (rec['circuit'] if 'circuit' in rec else ''),
+                **{x: rec[x] for x in rec.keys() if x not in {'m', 'I', 'O', 'eut', 'dur', 'tier', 'circuit'}},
             )
         )
 
