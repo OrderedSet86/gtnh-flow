@@ -81,6 +81,7 @@ class Recipe:
             outputs: IngredientCollection,
             eut: float,
             dur: float, # With new subtick this is tracked as float
+            circuit: str,
             **kwargs
         ) -> None:
         self.machine = machine_name
@@ -89,6 +90,7 @@ class Recipe:
         self.O = outputs
         self.eut = eut
         self.dur = dur
+        self.circuit = circuit
         self.multiplier: float = -1
         self.base_eut = eut # Used for final graph output
         for key, value in kwargs.items():
